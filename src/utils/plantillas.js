@@ -1,3 +1,4 @@
+import { n4 } from './tex'
 export const PLANTILLAS = {
   vaso: {
     nombre: 'Vaso (tronco de cono)',
@@ -9,6 +10,7 @@ export const PLANTILLAS = {
     construir: (p) => ({
       expr: `${p.r1} + (${p.r2} - ${p.r1}) * x / ${p.H}`,
       H: p.H,
+      tex: String.raw`${n4(p.r1)} + \frac{${n4(p.r2)} - ${n4(p.r1)}}{${n4(p.H)}}\, y`,
       exacto: ((Math.PI * p.H) / 3) * (p.r1 ** 2 + p.r1 * p.r2 + p.r2 ** 2),
       formula: 'la fórmula del tronco de cono πh/3 · (R² + R·r + r²)',
     }),
@@ -20,6 +22,7 @@ export const PLANTILLAS = {
     construir: (p) => ({
       expr: `sqrt(max(0, ${p.R}^2 - (${p.R} - x)^2))`,
       H: p.R,
+      tex: String.raw`\sqrt{${n4(p.R)}^{2} - \left(${n4(p.R)} - y\right)^{2}}`,
       exacto: (2 * Math.PI * p.R ** 3) / 3,
       formula: 'la fórmula de la semiesfera 2πR³/3',
     }),

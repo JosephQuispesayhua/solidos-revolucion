@@ -1,3 +1,5 @@
+import Mate from './Mate'
+import { n4 } from '../utils/tex'
 import { useMemo, useState } from 'react'
 import { compile } from 'mathjs'
 import { integrar } from '../utils/calculo'
@@ -102,10 +104,21 @@ export default function DisenaObjeto() {
           <section className="panel">
             <h2>Resultado</h2>
             <p className="volumen">
-              V ≈ {calculo.V.toFixed(2)} cm³
-              <span className="exacto"> = {(calculo.V / 1000).toFixed(4)} L</span>
+              <Mate
+                tex={String.raw`V \approx ${calculo.V.toFixed(2)}\,\mathrm{cm}^{3} = ${(calculo.V / 1000).toFixed(4)}\,\mathrm{L}`}
+              />
             </p>
-            <pre className="eq">{`r(y) = ${calculo.expr}\nV = π ∫[0, ${calculo.H}] [r(y)]² dy`}</pre>
+            {calculo.tex ? (
+              <>
+                <Mate bloque tex={`r(y) = ${calculo.tex}`} />
+                <Mate
+                  bloque
+                  tex={String.raw`V = \pi \int_{0}^{${n4(calculo.H)}} \left[r(y)\right]^{2} dy`}
+                />
+              </>
+            ) : (
+              <pre className="eq">{`r(y) = ${calculo.expr}\nV = π ∫[0, ${calculo.H}] [r(y)]² dy`}</pre>
+            )}
             <p>
               Verificación con {calculo.formula}: {calculo.exacto.toFixed(2)} cm³ (error relativo{' '}
               {(calculo.relativo * 100).toExponential(2)} %).
