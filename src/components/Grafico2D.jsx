@@ -1,3 +1,5 @@
+import Mate from './Mate'
+import { tx } from '../utils/tex'
 import { useMemo, useState } from 'react'
 import { compile } from 'mathjs'
 
@@ -178,10 +180,18 @@ export default function Grafico2D({ datos }) {
         />
       </svg>
 
-      <div className="leyenda">
-        <span><i className="muestra" style={{ background: '	rgba(123,30,46,.3)' }} /> Región</span>
-        <span><i className="muestra" style={{ background: '#7b1e2e' }} /> f(x) = {f}</span>
-        {g && <span><i className="muestra" style={{ background: '#4a6b3a' }} /> g(x) = {g}</span>}
+            <div className="leyenda">
+        <span><i className="muestra" style={{ background: 'rgba(123,30,46,.3)' }} /> Región</span>
+        <span>
+          <i className="muestra" style={{ background: '#7b1e2e' }} />
+          <Mate tex={`f(x) = ${tx(f)}`} />
+        </span>
+        {g && (
+          <span>
+            <i className="muestra" style={{ background: '#4a6b3a' }} />
+            <Mate tex={`g(x) = ${tx(g)}`} />
+          </span>
+        )}
         <span><i className="muestra" style={{ background: '#c2851a' }} /> Eje de giro: {nombreEje}</span>
       </div>
     </section>
