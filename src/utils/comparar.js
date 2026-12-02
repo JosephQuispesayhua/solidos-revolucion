@@ -1,5 +1,6 @@
 import { compile } from 'mathjs'
 import { integrar } from './calculo'
+import { n4 } from './tex'
 
 const NOMBRES = { discos: 'Discos', arandelas: 'Arandelas', capas: 'Capas cilíndricas' }
 const TOLERANCIA = 1e-4 // diferencia relativa máxima para declarar coincidencia
@@ -95,6 +96,7 @@ export function compararMetodos(datos, resultado) {
     B = {
       nombre: 'Capas cilíndricas (integrando en la distancia al eje)',
       integralTexto: `V = 2π ∫[0, ${rhoMax.toFixed(4)}] ρ · L(ρ) dρ`,
+      integralTex: String.raw`V = 2\pi \int_{0}^{${n4(rhoMax)}} \rho \, L(\rho)\, d\rho`,
       detalle: 'ρ es la distancia al eje de giro y L(ρ) es la longitud de la región a esa distancia.',
       V,
     }
@@ -103,6 +105,7 @@ export function compararMetodos(datos, resultado) {
     B = {
       nombre: 'Discos / arandelas (integrando en y)',
       integralTexto: `V = ∫[${ymin.toFixed(4)}, ${ymax.toFixed(4)}] A(y) dy`,
+      integralTex: String.raw`V = \int_{${n4(ymin)}}^{${n4(ymax)}} A(y)\, dy`,
       detalle: 'A(y) es el área de la sección perpendicular al eje a la altura y: π(R(y)² − r(y)²).',
       V,
     }
@@ -113,6 +116,7 @@ export function compararMetodos(datos, resultado) {
       ? 'Capas cilíndricas (integrando en x)'
       : `${NOMBRES[resultado.metodo]} (integrando en x)`,
     integralTexto: resultado.integralTexto,
+    integralTex: resultado.integralTex,
     V: resultado.V,
   }
 

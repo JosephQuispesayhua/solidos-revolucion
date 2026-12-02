@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { compararMetodos } from '../utils/comparar'
+import Mate from './Mate'
 
 export default function ComparacionMetodos({ datos, resultado }) {
   const [comp, setComp] = useState(null)
@@ -31,9 +32,15 @@ export default function ComparacionMetodos({ datos, resultado }) {
             {[['A', comp.A], ['B', comp.B]].map(([letra, m]) => (
               <div className="tarjeta" key={letra}>
                 <h3>Método {letra}: {m.nombre}</h3>
-                <pre className="eq">{m.integralTexto}</pre>
+                {m.integralTex ? (
+                  <Mate bloque tex={m.integralTex} />
+                ) : (
+                  <pre className="eq">{m.integralTexto}</pre>
+                )}
                 {m.detalle && <p className="ayuda">{m.detalle}</p>}
-                <p className="volumen-mini">V ≈ {m.V.toFixed(4)} u³</p>
+                <p className="volumen-mini">
+                  <Mate tex={String.raw`V \approx ${m.V.toFixed(4)}\,\mathrm{u}^{3}`} />
+                </p>
               </div>
             ))}
           </div>
