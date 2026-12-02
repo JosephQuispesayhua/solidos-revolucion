@@ -1,20 +1,23 @@
 import { useState } from 'react'
 import FormularioEntrada from './components/FormularioEntrada'
+import Grafico2D from './components/Grafico2D'
 import Resultados from './components/Resultados'
 import { calcularVolumen } from './utils/calculo'
 
 export default function App() {
+  const [datos, setDatos] = useState(null)
   const [resultado, setResultado] = useState(null)
   const [errorCalculo, setErrorCalculo] = useState('')
 
-  const manejarDatos = (datos) => {
+  const manejarDatos = (nuevos) => {
+    setDatos(nuevos)
     setErrorCalculo('')
-    if (!datos) {
+    if (!nuevos) {
       setResultado(null)
       return
     }
     try {
-      setResultado(calcularVolumen(datos))
+      setResultado(calcularVolumen(nuevos))
     } catch (e) {
       setResultado(null)
       setErrorCalculo(e.message)
@@ -31,6 +34,7 @@ export default function App() {
       <FormularioEntrada onCalcular={manejarDatos} />
 
       {errorCalculo && <p className="aviso error-calculo">✖ {errorCalculo}</p>}
+      {datos && <Grafico2D datos={datos} />}
       {resultado && <Resultados resultado={resultado} />}
     </main>
   )

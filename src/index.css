@@ -30,3 +30,7 @@ h3 { font-size: 1rem; margin-bottom: 6px; }
 .pasos li { margin-bottom: 10px; }
 .paso-texto { background: #f3f4f6; color: #111827; margin: 4px 0 0; white-space: pre-wrap; font-family: inherit; }
 .error-calculo { background: #fee2e2; color: #991b1b; }
+.grafico { width: 100%; height: auto; display: block; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .85rem; margin-top: 10px; color: #374151; }
+.leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.muestra { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
