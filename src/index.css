@@ -96,3 +96,4 @@ pre { background: #2b2326; color: #f1e8d8; padding: 12px; border-radius: 6px; ov
 .mate-bloque .katex-display > .katex { text-align: left; }
 .paso-desc { margin: 4px 0; }
 .volumen .katex { font-size: 1em; }
+.previa { font-weight: 400; color: var(--suave); background: var(--beige); border: 1px dashed var(--borde); border-radius: 6px; padding: 4px 10px; overflow-x: auto; }

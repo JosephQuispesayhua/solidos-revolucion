@@ -1,3 +1,5 @@
+import Mate from './Mate'
+import { txOk } from '../utils/tex'
 import { useState } from 'react'
 import { validarDatos } from '../utils/validar'
 
@@ -33,6 +35,8 @@ export default function FormularioEntrada({ onCalcular }) {
   }
 
   const necesitaK = form.eje === 'horizontal' || form.eje === 'vertical'
+  const texF = txOk(form.f)
+  const texG = form.usarG ? txOk(form.g) : null
 
   return (
     <form className="panel" onSubmit={enviar}>
@@ -50,6 +54,11 @@ export default function FormularioEntrada({ onCalcular }) {
       <label>
         f(x) =
         <input type="text" value={form.f} onChange={cambiar('f')} placeholder="x^2" />
+        {texF && (
+          <span className="previa">
+            <Mate tex={`f(x) = ${texF}`} />
+          </span>
+        )}
         {errores.f && <span className="error">{errores.f}</span>}
       </label>
 
@@ -62,6 +71,11 @@ export default function FormularioEntrada({ onCalcular }) {
         <label>
           g(x) =
           <input type="text" value={form.g} onChange={cambiar('g')} placeholder="x^2" />
+          {texG && (
+            <span className="previa">
+              <Mate tex={`g(x) = ${texG}`} />
+            </span>
+          )}
           {errores.g && <span className="error">{errores.g}</span>}
         </label>
       )}
