@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import FormularioEntrada from './components/FormularioEntrada'
 import Grafico2D from './components/Grafico2D'
+import Visor3D from './components/Visor3D'
 import Resultados from './components/Resultados'
 import { calcularVolumen } from './utils/calculo'
 
@@ -35,6 +36,7 @@ export default function App() {
 
       {errorCalculo && <p className="aviso error-calculo">✖ {errorCalculo}</p>}
       {datos && <Grafico2D datos={datos} />}
+      {datos && resultado && <Visor3D datos={datos} />}
       {resultado && <Resultados resultado={resultado} />}
     </main>
   )

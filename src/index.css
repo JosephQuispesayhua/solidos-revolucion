@@ -34,3 +34,8 @@ h3 { font-size: 1rem; margin-bottom: 6px; }
 .leyenda { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .85rem; margin-top: 10px; color: #374151; }
 .leyenda span { display: inline-flex; align-items: center; gap: 6px; }
 .muestra { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+.visor3d { width: 100%; height: 420px; border-radius: 8px; overflow: hidden; border: 1px solid #d1d5db; }
+.visor3d canvas { display: block; }
+.controles3d { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 10px; }
+.controles3d label { margin: 0; flex: 0 0 auto; }
+.controles3d .ayuda { margin: 0; }
