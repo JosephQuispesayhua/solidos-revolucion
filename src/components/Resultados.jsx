@@ -1,3 +1,5 @@
+import Mate from './Mate'
+
 const NOMBRES = { discos: 'Discos', arandelas: 'Arandelas', capas: 'Capas cilíndricas' }
 
 export default function Resultados({ resultado }) {
@@ -12,8 +14,7 @@ export default function Resultados({ resultado }) {
       ))}
 
       <p className="volumen">
-        V ≈ {resultado.V.toFixed(4)} u³
-        {resultado.exacto && <span className="exacto"> = {resultado.exacto}</span>}
+        <Mate tex={resultado.volumenTex} />
       </p>
 
       <h3>Procedimiento</h3>
@@ -21,7 +22,8 @@ export default function Resultados({ resultado }) {
         {resultado.pasos.map((paso) => (
           <li key={paso.titulo}>
             <strong>{paso.titulo}</strong>
-            <pre className="paso-texto">{paso.texto}</pre>
+            {paso.texto && <p className="paso-desc">{paso.texto}</p>}
+            {paso.tex && paso.tex.map((linea, i) => <Mate key={i} bloque tex={linea} />)}
           </li>
         ))}
       </ol>

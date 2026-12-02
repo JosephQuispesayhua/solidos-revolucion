@@ -1,4 +1,5 @@
 import { compile } from 'mathjs'
+import { tx, mc, n4, raw } from './tex'
 
 const PI = Math.PI
 
@@ -101,15 +102,24 @@ export function calcularVolumen(datos) {
   const ordenado = fMayor || gMayor
   const topTxt = fMayor ? f : gTxt
   const botTxt = fMayor ? gTxt : f
+  const topTex = tx(topTxt)
+  const botTex = tx(botTxt)
+  const A = n4(a)
+  const B = n4(b)
+  const gRef = g ? 'g(x)' : '0'
 
-  const encabezado =
-    `Región limitada por y = f(x) = ${f}` +
-    (g ? ` y y = g(x) = ${g}` : ' y el eje x (y = 0)') +
-    `, para ${a} ≤ x ≤ ${b}. Eje de giro: ${nombreEje(eje, k)}.`
-
-  const pasos = [{ titulo: 'Identificar la región y el eje de giro', texto: encabezado }]
+  const pasos = [
+    {
+      titulo: 'Identificar la región y el eje de giro',
+      texto:
+        'Región limitada por y = f(x)' +
+        (g ? ' y y = g(x)' : ' y el eje x (y = 0)') +
+        `, para ${A} ≤ x ≤ ${B}. Eje de giro: ${nombreEje(eje, k)}.`,
+      tex: [raw`f(x) = ${tx(f)}`, ...(g ? [raw`g(x) = ${tx(g)}`] : [])],
+    },
+  ]
   const avisos = []
-  let metodo, integralTexto, I, V
+  let metodo, integralTexto, integralTex, I, V
 
   if (horizontal) {
     // Secciones perpendiculares al eje: discos o arandelas
@@ -132,16 +142,22 @@ export function calcularVolumen(datos) {
     const arriba = xs.every((x) => Math.min(fv(x), gv(x)) >= c - 1e-9)
     const abajo = xs.every((x) => Math.max(fv(x), gv(x)) <= c + 1e-9)
 
-    let Rtxt, rtxt
+    let Rtxt, rtxt, Rtex, rtex
     if (ordenado && arriba) {
       Rtxt = `${topTxt}${menosC(c)}`
       rtxt = `${botTxt}${menosC(c)}`
+      Rtex = `${topTex}${mc(c)}`
+      rtex = `${botTex}${mc(c)}`
     } else if (ordenado && abajo) {
       Rtxt = c === 0 ? `−(${botTxt})` : `${c} − (${botTxt})`
       rtxt = c === 0 ? `−(${topTxt})` : `${c} − (${topTxt})`
+      Rtex = c === 0 ? raw`-\left(${botTex}\right)` : raw`${n4(c)} - \left(${botTex}\right)`
+      rtex = c === 0 ? raw`-\left(${topTex}\right)` : raw`${n4(c)} - \left(${topTex}\right)`
     } else {
       Rtxt = `máx{ |f(x)${menosC(c)}|, |g(x)${menosC(c)}| }`
       rtxt = `mín{ |f(x)${menosC(c)}|, |g(x)${menosC(c)}| } (0 si la región cruza el eje)`
+      Rtex = raw`\max\left\{\left|f(x)${mc(c)}\right|,\ \left|${gRef}${mc(c)}\right|\right\}`
+      rtex = raw`\min\left\{\left|f(x)${mc(c)}\right|,\ \left|${gRef}${mc(c)}\right|\right\}`
       if (!ordenado) avisos.push('Las curvas se cruzan en el intervalo; los radios se toman punto a punto.')
       else avisos.push('La región cruza el eje de giro; la sección es un disco de radio máx(|f − c|, |g − c|).')
     }
@@ -154,18 +170,23 @@ export function calcularVolumen(datos) {
     })
     pasos.push({
       titulo: hayHueco ? 'Radio exterior e interior' : 'Radio del disco',
-      texto: hayHueco ? `R(x) = ${Rtxt}\nr(x) = ${rtxt}` : `R(x) = ${Rtxt}`,
+      texto: '',
+      tex: hayHueco ? [raw`R(x) = ${Rtex}`, raw`r(x) = ${rtex}`] : [raw`R(x) = ${Rtex}`],
     })
     integralTexto = hayHueco
       ? `V = π ∫[${a}, ${b}] ( (${Rtxt})² − (${rtxt})² ) dx`
       : `V = π ∫[${a}, ${b}] (${Rtxt})² dx`
-    pasos.push({ titulo: 'Plantear la integral', texto: integralTexto })
+    integralTex = hayHueco
+      ? raw`V = \pi \int_{${A}}^{${B}} \left[ \left(${Rtex}\right)^{2} - \left(${rtex}\right)^{2} \right] dx`
+      : raw`V = \pi \int_{${A}}^{${B}} \left(${Rtex}\right)^{2}\, dx`
+    pasos.push({ titulo: 'Plantear la integral', texto: '', tex: [integralTex] })
 
     I = integrar(integrando, a, b)
     V = PI * I
     pasos.push({
       titulo: 'Evaluar la integral',
-      texto: `Integración numérica (Simpson adaptativo, error < 1e-10): la integral vale ${I.toFixed(6)}. Entonces V = π · ${I.toFixed(6)}.`,
+      texto: 'Integración numérica (Simpson adaptativo, error menor que 10⁻¹⁰).',
+      tex: [raw`I \approx ${I.toFixed(6)}`, raw`V = \pi \cdot ${I.toFixed(6)} \approx ${V.toFixed(4)}\,\mathrm{u}^{3}`],
     })
   } else {
     // Eje vertical: capas cilíndricas
@@ -181,6 +202,14 @@ export function calcularVolumen(datos) {
 
     const radioTxt = a >= c ? `x${menosC(c)}` : `${c} − x`
     const alturaTxt = ordenado ? resta(topTxt, botTxt) : '|f(x) − g(x)|'
+    const radioTex = a >= c ? raw`x${mc(c)}` : raw`${n4(c)} - x`
+    const alturaTex = ordenado
+      ? botTxt === '0'
+        ? topTex
+        : topTxt === '0'
+          ? raw`-\left(${botTex}\right)`
+          : raw`${topTex} - \left(${botTex}\right)`
+      : raw`\left|f(x) - g(x)\right|`
     if (!ordenado) avisos.push('Las curvas se cruzan en el intervalo; la altura se toma como |f(x) − g(x)|.')
 
     pasos.push({
@@ -189,24 +218,38 @@ export function calcularVolumen(datos) {
     })
     pasos.push({
       titulo: 'Radio y altura de cada capa',
-      texto: `radio p(x) = ${radioTxt}\naltura h(x) = ${alturaTxt}`,
+      texto: '',
+      tex: [raw`\rho(x) = ${radioTex}`, raw`h(x) = ${alturaTex}`],
     })
     integralTexto = `V = 2π ∫[${a}, ${b}] (${radioTxt}) · (${alturaTxt}) dx`
-    pasos.push({ titulo: 'Plantear la integral', texto: integralTexto })
+    integralTex = raw`V = 2\pi \int_{${A}}^{${B}} \left(${radioTex}\right)\left(${alturaTex}\right)\, dx`
+    pasos.push({ titulo: 'Plantear la integral', texto: '', tex: [integralTex] })
 
     I = integrar(integrando, a, b)
     V = 2 * PI * I
     pasos.push({
       titulo: 'Evaluar la integral',
-      texto: `Integración numérica (Simpson adaptativo, error < 1e-10): la integral vale ${I.toFixed(6)}. Entonces V = 2π · ${I.toFixed(6)}.`,
+      texto: 'Integración numérica (Simpson adaptativo, error menor que 10⁻¹⁰).',
+      tex: [raw`I \approx ${I.toFixed(6)}`, raw`V = 2\pi \cdot ${I.toFixed(6)} \approx ${V.toFixed(4)}\,\mathrm{u}^{3}`],
     })
   }
 
   const exacto = textoExacto(V / PI)
+  const fr = fraccion(V / PI)
+  let exactoTex = null
+  if (fr) {
+    const num = fr.p === 1 ? raw`\pi` : raw`${fr.p}\pi`
+    exactoTex = fr.p === 0 ? '0' : fr.q === 1 ? num : raw`\frac{${num}}{${fr.q}}`
+  }
+  const volumenTex = exactoTex
+    ? raw`V = ${exactoTex}\,\mathrm{u}^{3} \approx ${V.toFixed(4)}\,\mathrm{u}^{3}`
+    : raw`V \approx ${V.toFixed(4)}\,\mathrm{u}^{3}`
+
   pasos.push({
     titulo: 'Resultado',
-    texto: `V ≈ ${V.toFixed(4)} u³` + (exacto ? `  (forma exacta: ${exacto})` : ''),
+    texto: '',
+    tex: [volumenTex],
   })
 
-  return { metodo, a, b, I, V, exacto, integralTexto, pasos, avisos }
+  return { metodo, a, b, I, V, exacto, exactoTex, volumenTex, integralTexto, integralTex, pasos, avisos }
 }

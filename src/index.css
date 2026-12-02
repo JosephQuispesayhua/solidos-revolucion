@@ -91,3 +91,8 @@ pre { background: #2b2326; color: #f1e8d8; padding: 12px; border-radius: 6px; ov
 .veredicto { padding: 10px 12px; border-radius: 6px; font-weight: 600; font-size: .9rem; }
 .veredicto.ok { background: #e3eed9; color: #2f4f1c; }
 .veredicto.mal { background: #f8e3e3; color: #8a1c1c; }
+.mate-bloque { overflow-x: auto; overflow-y: hidden; }
+.mate-bloque .katex-display { margin: .35em 0; text-align: left; }
+.mate-bloque .katex-display > .katex { text-align: left; }
+.paso-desc { margin: 4px 0; }
+.volumen .katex { font-size: 1em; }
