@@ -48,3 +48,7 @@ h3 { font-size: 1rem; margin-bottom: 6px; }
 .veredicto { padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: .9rem; }
 .veredicto.ok { background: #dcfce7; color: #166534; }
 .veredicto.mal { background: #fee2e2; color: #991b1b; }
+.pestanas { display: flex; gap: 8px; margin-bottom: 16px; }
+.pestanas button { background: #e5e7eb; color: #111827; }
+.pestanas button:hover { background: #d1d5db; }
+.pestanas button.activa { background: #2563eb; color: #fff; }

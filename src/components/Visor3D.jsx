@@ -5,7 +5,7 @@ import { construirPerfil } from '../utils/perfil'
 
 const ALTO = 420
 
-export default function Visor3D({ datos }) {
+export default function Visor3D({ datos, pararse = false, titulo = 'Sólido de revolución (3D)' }) {
   const contenedor = useRef(null)
   const rendererRef = useRef(null)
   const materialRef = useRef(null)
@@ -47,7 +47,8 @@ export default function Visor3D({ datos }) {
     geo.computeBoundingBox()
     const cy = (geo.boundingBox.min.y + geo.boundingBox.max.y) / 2
     geo.translate(0, -cy, 0)
-    if (!perfil.vertical) geo.rotateZ(-Math.PI / 2) // el eje de giro queda horizontal
+    const ejeVertical = perfil.vertical || pararse
+    if (!ejeVertical) geo.rotateZ(-Math.PI / 2)   // el eje de giro queda horizontal
     geo.computeBoundingBox()
     const tam = new THREE.Vector3()
     geo.boundingBox.getSize(tam)
@@ -66,8 +67,8 @@ export default function Visor3D({ datos }) {
     escena.add(solido)
 
     // Eje de giro (línea roja)
-    const L = ((perfil.vertical ? tam.y : tam.x) * escala) / 2 + 0.9
-    const puntosEje = perfil.vertical
+    const L = ((ejeVertical ? tam.y : tam.x) * escala) / 2 + 0.9
+    const puntosEje = ejeVertical
       ? [new THREE.Vector3(0, -L, 0), new THREE.Vector3(0, L, 0)]
       : [new THREE.Vector3(-L, 0, 0), new THREE.Vector3(L, 0, 0)]
     const geoEje = new THREE.BufferGeometry().setFromPoints(puntosEje)
@@ -104,7 +105,7 @@ export default function Visor3D({ datos }) {
       renderer.dispose()
       if (renderer.domElement.parentNode === el) el.removeChild(renderer.domElement)
     }
-  }, [datos])
+  }, [datos, pararse])
 
   const alternarMalla = (e) => {
     const valor = e.target.checked
@@ -123,7 +124,7 @@ export default function Visor3D({ datos }) {
 
   return (
     <section className="panel">
-      <h2>Sólido de revolución (3D)</h2>
+      <h2>{titulo}</h2>
       <div ref={contenedor} className="visor3d" />
       <div className="controles3d">
         <label className="check">
