@@ -22,3 +22,11 @@ button.secundario:hover { background: #d1d5db; }
 .aviso { background: #fef3c7; color: #92400e; padding: 8px 10px; border-radius: 6px; font-size: .9rem; }
 .ayuda { font-size: .85rem; color: #4b5563; }
 pre { background: #111827; color: #e5e7eb; padding: 12px; border-radius: 6px; overflow-x: auto; }
+.etiqueta { font-size: .8rem; font-weight: 600; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+.volumen { font-size: 1.6rem; font-weight: 700; margin: 8px 0 16px; }
+.exacto { font-size: 1.2rem; color: #2563eb; }
+h3 { font-size: 1rem; margin-bottom: 6px; }
+.pasos { padding-left: 20px; }
+.pasos li { margin-bottom: 10px; }
+.paso-texto { background: #f3f4f6; color: #111827; margin: 4px 0 0; white-space: pre-wrap; font-family: inherit; }
+.error-calculo { background: #fee2e2; color: #991b1b; }

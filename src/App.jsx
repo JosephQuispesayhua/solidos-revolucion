@@ -1,8 +1,25 @@
 import { useState } from 'react'
 import FormularioEntrada from './components/FormularioEntrada'
+import Resultados from './components/Resultados'
+import { calcularVolumen } from './utils/calculo'
 
 export default function App() {
-  const [datos, setDatos] = useState(null)
+  const [resultado, setResultado] = useState(null)
+  const [errorCalculo, setErrorCalculo] = useState('')
+
+  const manejarDatos = (datos) => {
+    setErrorCalculo('')
+    if (!datos) {
+      setResultado(null)
+      return
+    }
+    try {
+      setResultado(calcularVolumen(datos))
+    } catch (e) {
+      setResultado(null)
+      setErrorCalculo(e.message)
+    }
+  }
 
   return (
     <main className="contenedor">
@@ -11,14 +28,10 @@ export default function App() {
         <p>Calcula el volumen y visualiza el sólido generado al girar una región plana.</p>
       </header>
 
-      <FormularioEntrada onCalcular={setDatos} />
+      <FormularioEntrada onCalcular={manejarDatos} />
 
-      {datos && (
-        <section className="panel">
-          <h2>Datos validados (provisional)</h2>
-          <pre>{JSON.stringify(datos, null, 2)}</pre>
-        </section>
-      )}
+      {errorCalculo && <p className="aviso error-calculo">✖ {errorCalculo}</p>}
+      {resultado && <Resultados resultado={resultado} />}
     </main>
   )
 }

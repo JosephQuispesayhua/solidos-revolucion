@@ -108,7 +108,7 @@ export default function FormularioEntrada({ onCalcular }) {
         <p key={aviso} className="aviso">⚠ {aviso}</p>
       ))}
 
-      <button type="submit">Validar datos</button>
+      <button type="submit">Calcular volumen</button>
     </form>
   )
 }
