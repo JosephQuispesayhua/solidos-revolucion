@@ -234,6 +234,32 @@ export function calcularVolumen(datos) {
     })
   }
 
+    // Fórmula general del método (con símbolos, antes de sustituir valores)
+  const formulaGeneral = {
+    discos: {
+      texto: 'Cada sección perpendicular al eje es un disco de radio R(x) y área πR(x)². Se suman los discos desde a hasta b.',
+      tex: [
+        raw`V = \pi \int_{a}^{b} \left[ R(x) \right]^{2} dx`,
+        raw`R(x) = \text{distancia de la curva al eje de giro}`,
+      ],
+    },
+    arandelas: {
+      texto: 'Cada sección perpendicular al eje es una arandela: un disco de radio R(x) con un hueco de radio r(x). Su área es π(R² − r²).',
+      tex: [
+        raw`V = \pi \int_{a}^{b} \left( \left[ R(x) \right]^{2} - \left[ r(x) \right]^{2} \right) dx`,
+        raw`R(x) = \text{radio exterior}, \qquad r(x) = \text{radio interior}`,
+      ],
+    },
+    capas: {
+      texto: 'Cada franja vertical, al girar, forma un cascarón cilíndrico de radio ρ(x), altura h(x) y espesor dx. Su volumen es 2π · ρ · h · dx.',
+      tex: [
+        raw`V = 2\pi \int_{a}^{b} \rho(x)\, h(x)\, dx`,
+        raw`\rho(x) = \text{distancia de la franja al eje}, \qquad h(x) = \text{altura de la franja}`,
+      ],
+    },
+  }[metodo]
+  pasos.splice(2, 0, { titulo: 'Fórmula general del método', ...formulaGeneral })
+  
   const exacto = textoExacto(V / PI)
   const fr = fraccion(V / PI)
   let exactoTex = null
