@@ -73,32 +73,32 @@ export default function DisenaObjeto() {
     return Math.PI * integrar((y) => nodo.evaluate({ x: y }) ** 2, 0, h)
   }, [calculo, nivel])
 
-  return (
-    <>
-      <form className="panel" onSubmit={calcular}>
-        <h2>Diseña tu objeto</h2>
-        <label>
-          Plantilla
-          <select value={clave} onChange={cambiarPlantilla}>
-            {Object.entries(PLANTILLAS).map(([k, pl]) => (
-              <option key={k} value={k}>{pl.nombre}</option>
-            ))}
-          </select>
-        </label>
-
-        {plantilla.params.map((par) => (
-          <label key={par.id}>
-            {par.etiqueta}
-            <input type="text" value={valores[par.id]} onChange={cambiarValor(par.id)} />
+    return (
+    <div className="dos-columnas">
+      <div className="col-datos">
+        <form className="panel" onSubmit={calcular}>
+          <h2>Diseña tu objeto</h2>
+          <label>
+            Plantilla
+            <select value={clave} onChange={cambiarPlantilla}>
+              {Object.entries(PLANTILLAS).map(([k, pl]) => (
+                <option key={k} value={k}>{pl.nombre}</option>
+              ))}
+            </select>
           </label>
-        ))}
 
-        {error && <p className="aviso error-calculo">✖ {error}</p>}
-        <button type="submit">Calcular objeto</button>
-      </form>
+          {plantilla.params.map((par) => (
+            <label key={par.id}>
+              {par.etiqueta}
+              <input type="text" value={valores[par.id]} onChange={cambiarValor(par.id)} />
+            </label>
+          ))}
 
-      {calculo && (
-        <>
+          {error && <p className="aviso error-calculo">✖ {error}</p>}
+          <button type="submit">Calcular objeto</button>
+        </form>
+
+        {calculo && (
           <section className="panel">
             <h2>Resultado</h2>
             <p className="volumen">
@@ -124,10 +124,18 @@ export default function DisenaObjeto() {
               <p className="ayuda">Ingresa un nivel entre 0 y {calculo.H} cm.</p>
             )}
           </section>
+        )}
+      </div>
 
+      <aside className="col-graficos">
+        {calculo ? (
           <Visor3D datos={datosVisor} pararse titulo="Vista 3D del objeto (volumen interior)" />
-        </>
-      )}
-    </>
+        ) : (
+          <section className="panel vacio">
+            <p>Pulsa «Calcular objeto» para ver el objeto en 3D.</p>
+          </section>
+        )}
+      </aside>
+    </div>
   )
 }

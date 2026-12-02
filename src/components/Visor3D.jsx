@@ -22,7 +22,7 @@ export default function Visor3D({ datos, pararse = false, titulo = 'Sólido de r
     }
 
     const escena = new THREE.Scene()
-    escena.background = new THREE.Color(0xf8fafc)
+    escena.background = new THREE.Color(0xf5efe4)
 
     const camara = new THREE.PerspectiveCamera(45, el.clientWidth / ALTO, 0.1, 100)
     camara.position.set(5, 4, 7)
@@ -55,7 +55,7 @@ export default function Visor3D({ datos, pararse = false, titulo = 'Sólido de r
     const escala = 4 / Math.max(tam.x, tam.y, tam.z, 1e-9)
 
     const material = new THREE.MeshStandardMaterial({
-      color: 0x3b82f6,
+      color: 0x7b1e2e,
       roughness: 0.45,
       metalness: 0.1,
       side: THREE.DoubleSide,
@@ -72,7 +72,7 @@ export default function Visor3D({ datos, pararse = false, titulo = 'Sólido de r
       ? [new THREE.Vector3(0, -L, 0), new THREE.Vector3(0, L, 0)]
       : [new THREE.Vector3(-L, 0, 0), new THREE.Vector3(L, 0, 0)]
     const geoEje = new THREE.BufferGeometry().setFromPoints(puntosEje)
-    const matEje = new THREE.LineBasicMaterial({ color: 0xdc2626 })
+    const matEje = new THREE.LineBasicMaterial({ color: 0xc2851a })
     escena.add(new THREE.Line(geoEje, matEje))
 
     const controles = new OrbitControls(camara, renderer.domElement)

@@ -144,11 +144,11 @@ export default function Grafico2D({ datos }) {
       </div>
 
       <svg viewBox={`0 0 ${W} ${gr.H}`} className="grafico" role="img" aria-label="Región plana y eje de giro">
-        <rect x={M.izq} y={M.arr} width={gr.pw} height={gr.ph} fill="#ffffff" stroke="#d1d5db" />
+        <rect x={M.izq} y={M.arr} width={gr.pw} height={gr.ph} fill="#ffffff" stroke="	#d9ccb4" />
 
         {gr.xt.map((t) => (
           <g key={`x${t.v}`}>
-            <line x1={t.p} y1={M.arr} x2={t.p} y2={M.arr + gr.ph} stroke="#eef0f3" />
+            <line x1={t.p} y1={M.arr} x2={t.p} y2={M.arr + gr.ph} stroke="#efe7d6" />
             <text x={t.p} y={M.arr + gr.ph + 16} textAnchor="middle" fontSize="11" fill="#4b5563">
               {fmt(t.v)}
             </text>
@@ -168,9 +168,9 @@ export default function Grafico2D({ datos }) {
         <text x={M.izq + gr.pw - 4} y={M.arr + gr.ph + 32} textAnchor="end" fontSize="12" fill="#374151">x</text>
         <text x={14} y={M.arr + 10} fontSize="12" fill="#374151">y</text>
 
-        <polygon points={gr.region} fill="rgba(37, 99, 235, 0.22)" stroke="none" />
+        <polygon points={gr.region} fill="rgba(123, 30, 46, 0.18)" stroke="none" />
         {gr.ptsG && <polyline points={gr.ptsG} fill="none" stroke="#16a34a" strokeWidth="2.2" />}
-        <polyline points={gr.ptsF} fill="none" stroke="#2563eb" strokeWidth="2.2" />
+        <polyline points={gr.ptsF} fill="none" stroke="#7b1e2e" strokeWidth="2.2" />
 
         <line
           x1={gr.eje.x1} y1={gr.eje.y1} x2={gr.eje.x2} y2={gr.eje.y2}
@@ -179,10 +179,10 @@ export default function Grafico2D({ datos }) {
       </svg>
 
       <div className="leyenda">
-        <span><i className="muestra" style={{ background: 'rgba(37,99,235,.35)' }} /> Región</span>
-        <span><i className="muestra" style={{ background: '#2563eb' }} /> f(x) = {f}</span>
-        {g && <span><i className="muestra" style={{ background: '#16a34a' }} /> g(x) = {g}</span>}
-        <span><i className="muestra" style={{ background: '#dc2626' }} /> Eje de giro: {nombreEje}</span>
+        <span><i className="muestra" style={{ background: '	rgba(123,30,46,.3)' }} /> Región</span>
+        <span><i className="muestra" style={{ background: '#7b1e2e' }} /> f(x) = {f}</span>
+        {g && <span><i className="muestra" style={{ background: '#4a6b3a' }} /> g(x) = {g}</span>}
+        <span><i className="muestra" style={{ background: '#c2851a' }} /> Eje de giro: {nombreEje}</span>
       </div>
     </section>
   )
