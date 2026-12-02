@@ -16,7 +16,7 @@ function muestras(a, b, n) {
 }
 
 // Simpson adaptativo con 16 paneles iniciales
-function integrar(f, a, b, tol = 1e-10, maxProf = 18) {
+export function integrar(f, a, b, tol = 1e-10, maxProf = 18) {
   const S = (x0, x1, fa, fm, fb) => ((x1 - x0) / 6) * (fa + 4 * fm + fb)
   const rec = (x0, x1, fa, fm, fb, todo, t, prof) => {
     const m = (x0 + x1) / 2

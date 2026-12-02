@@ -3,6 +3,7 @@ import FormularioEntrada from './components/FormularioEntrada'
 import Grafico2D from './components/Grafico2D'
 import Visor3D from './components/Visor3D'
 import Resultados from './components/Resultados'
+import ComparacionMetodos from './components/ComparacionMetodos'
 import { calcularVolumen } from './utils/calculo'
 
 export default function App() {
@@ -38,6 +39,9 @@ export default function App() {
       {datos && <Grafico2D datos={datos} />}
       {datos && resultado && <Visor3D datos={datos} />}
       {resultado && <Resultados resultado={resultado} />}
+      {datos && resultado && (
+        <ComparacionMetodos key={JSON.stringify(datos)} datos={datos} resultado={resultado} />
+      )}
     </main>
   )
 }
