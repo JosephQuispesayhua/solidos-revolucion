@@ -1,15 +1,20 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { compile } from 'mathjs'
 
 const W = 640
-const H = 420
 const M = { izq: 54, der: 20, arr: 16, abajo: 38 }
+const PH_MIN = 200
+const PH_MAX = 460
+const PH_AJUSTAR = 360
 
-function ticks(min, max, n = 6) {
-  const bruto = (max - min) / n
+function pasoBonito(rango, n) {
+  const bruto = rango / n
   const pot = Math.pow(10, Math.floor(Math.log10(bruto)))
   const fr = bruto / pot
-  const paso = (fr < 1.5 ? 1 : fr < 3 ? 2 : fr < 7 ? 5 : 10) * pot
+  return (fr < 1.5 ? 1 : fr < 3 ? 2 : fr < 7 ? 5 : 10) * pot
+}
+
+function ticksConPaso(min, max, paso) {
   const ini = Math.ceil(min / paso - 1e-9) * paso
   const out = []
   for (let v = ini; v <= max + 1e-9; v += paso) {
@@ -20,7 +25,7 @@ function ticks(min, max, n = 6) {
 
 const fmt = (v) => String(Number(v.toPrecision(6)))
 
-function construir({ f, g, a, b, eje, k }) {
+function construir({ f, g, a, b, eje, k }, igual) {
   try {
     const nf = compile(f)
     const ng = g ? compile(g) : null
@@ -44,15 +49,40 @@ function construir({ f, g, a, b, eje, k }) {
       ymin = Math.min(ymin, c)
       ymax = Math.max(ymax, c)
     }
-    const dx = xmax - xmin || 1
-    const dy = ymax - ymin || 1
+    let dx = xmax - xmin || 1
+    let dy = ymax - ymin || 1
     xmin -= dx * 0.06
     xmax += dx * 0.06
     ymin -= dy * 0.08
     ymax += dy * 0.08
+    dx = xmax - xmin
+    dy = ymax - ymin
 
     const pw = W - M.izq - M.der
-    const ph = H - M.arr - M.abajo
+    let ph
+    let pasoX
+    let pasoY
+
+    if (igual) {
+      // Escala 1:1: la altura sigue la forma de los datos y ambos ejes usan la misma escala
+      ph = Math.min(PH_MAX, Math.max(PH_MIN, (pw * dy) / dx))
+      const s = Math.min(pw / dx, ph / dy)
+      const xr = pw / s
+      const yr = ph / s
+      const cx = (xmin + xmax) / 2
+      const cy = (ymin + ymax) / 2
+      xmin = cx - xr / 2
+      xmax = cx + xr / 2
+      ymin = cy - yr / 2
+      ymax = cy + yr / 2
+      pasoX = pasoBonito(Math.max(xr, yr), 8)
+      pasoY = pasoX
+    } else {
+      ph = PH_AJUSTAR
+      pasoX = pasoBonito(dx, 6)
+      pasoY = pasoBonito(dy, 6)
+    }
+
     const sx = (x) => M.izq + ((x - xmin) / (xmax - xmin)) * pw
     const sy = (y) => M.arr + ph - ((y - ymin) / (ymax - ymin)) * ph
     const pts = (ys) => xs.map((x, i) => `${sx(x).toFixed(2)},${sy(ys[i]).toFixed(2)}`)
@@ -63,14 +93,15 @@ function construir({ f, g, a, b, eje, k }) {
     return {
       pw,
       ph,
+      H: ph + M.arr + M.abajo,
       region: [...pts(top), ...pts(bot).reverse()].join(' '),
       ptsF: pts(fy).join(' '),
       ptsG: ng ? pts(gy).join(' ') : null,
       eje: vertical
         ? { x1: sx(c), y1: M.arr, x2: sx(c), y2: M.arr + ph }
         : { x1: M.izq, y1: sy(c), x2: M.izq + pw, y2: sy(c) },
-      xt: ticks(xmin, xmax).map((v) => ({ v, p: sx(v) })),
-      yt: ticks(ymin, ymax).map((v) => ({ v, p: sy(v) })),
+      xt: ticksConPaso(xmin, xmax, pasoX).map((v) => ({ v, p: sx(v) })),
+      yt: ticksConPaso(ymin, ymax, pasoY).map((v) => ({ v, p: sy(v) })),
       x0: sx(0),
       y0: sy(0),
     }
@@ -80,7 +111,8 @@ function construir({ f, g, a, b, eje, k }) {
 }
 
 export default function Grafico2D({ datos }) {
-  const gr = useMemo(() => construir(datos), [datos])
+  const [igual, setIgual] = useState(true)
+  const gr = useMemo(() => construir(datos, igual), [datos, igual])
   if (!gr) return null
 
   const { f, g, eje, k } = datos
@@ -90,7 +122,28 @@ export default function Grafico2D({ datos }) {
   return (
     <section className="panel">
       <h2>Región plana (2D)</h2>
-      <svg viewBox={`0 0 ${W} ${H}`} className="grafico" role="img" aria-label="Región plana y eje de giro">
+
+      <div className="controles3d">
+        <button
+          type="button"
+          className={igual ? '' : 'secundario'}
+          onClick={() => setIgual(true)}
+        >
+          Escala 1:1
+        </button>
+        <button
+          type="button"
+          className={igual ? 'secundario' : ''}
+          onClick={() => setIgual(false)}
+        >
+          Ajustar
+        </button>
+        <span className="ayuda">
+          {igual ? 'Los cuadros son cuadrados (misma escala en x e y).' : 'Escala distinta en cada eje.'}
+        </span>
+      </div>
+
+      <svg viewBox={`0 0 ${W} ${gr.H}`} className="grafico" role="img" aria-label="Región plana y eje de giro">
         <rect x={M.izq} y={M.arr} width={gr.pw} height={gr.ph} fill="#ffffff" stroke="#d1d5db" />
 
         {gr.xt.map((t) => (
